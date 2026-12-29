@@ -41,3 +41,7 @@ P0 is in progress. See [fixture evidence](checks/P0.json). Verified local input 
 ## Remaining work
 
 Run the notebook in an authenticated Colab session and check runtime evidence. Review deferred browser dependencies before installing them. P1 data audit follows P0 approval. Retain the five deferred hosting decisions.
+
+## Colab storage
+
+Use **My Drive/adap rerank** for all project notebooks, source archives and check results. Mount the account containing the existing folder. The notebook preserves edited copies and saves new GitHub versions under notebooks/revisions. Open the saved Drive copy for interactive edits. Private inputs, checkpoints and model files live under private/inputs, private/runs and private/sources.

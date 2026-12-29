@@ -21,9 +21,9 @@ The pilot scripts expect private local inputs. Source data is available from [Am
 
 [Open the Phase 0 notebook in Colab](https://colab.research.google.com/github/harshshah-24/adaptive-reranking/blob/main/notebooks/v1_colab.ipynb)
 
-1. Select a free CPU runtime. Run the setup and synthetic checks above **Optional private preflight**. Look for 11 verified IDs and a successful resume. The notebook clones the source and uses a separate Python 3.12.10 environment through uv 0.8.22.
+1. Select a free CPU runtime. Run the setup, Drive mount and synthetic checks above **Optional private preflight**. Look for 11 verified IDs and a successful resume. The notebook clones the source and uses a separate Python 3.12.10 environment through uv 0.8.22.
 2. For GPU validation use a fresh free GPU runtime. Repeat setup and checks. The CUDA profile requires a compatible NVIDIA driver. A missing GPU stops GPU-only work.
-3. For private verification, place the original US ESCI source files named `examples.parquet` and `products.parquet` under `MyDrive/adaptive-reranking/private/inputs/`. Run the Drive cell after reviewing the source. The full model cache cell is optional for synthetic testing. Keep Drive private.
+3. For private verification, place the original US ESCI source files named `examples.parquet` and `products.parquet` under `MyDrive/adap rerank/private/inputs/`. Enable run_private and run the private preflight cell. The full model cache cell is optional for synthetic testing. Keep Drive private.
 4. To recover after disconnection, use a clean checkout of the same revision and matching runtime. Run the same cells with the same ID. The preflight checks artifact digests before restoring verified units. Use a new ID if inputs change.
 
 Run evidence lives in `checks/P0.json`. The checked-in copy identifies its platform. The GPU-loss test uses simulated pressure and the storage test uses temporary folders. The notebook produces a new record for its own runtime. Never commit private manifests or notebook outputs.
@@ -40,3 +40,7 @@ uv sync --frozen --extra cpu
 ```
 
 Keep raw data in the ignored `pilot/local/` directory or point `RERANK_INPUT` at its private location. The synthetic profile is self-contained. Use `RERANK_HOME` for local working files and `RERANK_BACKUP` for the private checkpoint root. The full Mac native environment is blocked by SciPy 1.15.3 and conflicting OpenMP libraries. The browser dependency review is pending.
+
+## Colab storage
+
+Use **My Drive/adap rerank** for all project notebooks, source archives and check results. Mount the account containing the existing folder. The notebook preserves edited copies and saves new GitHub versions under notebooks/revisions. Open the saved Drive copy for interactive edits. Private inputs, checkpoints and model files live under private/inputs, private/runs and private/sources.

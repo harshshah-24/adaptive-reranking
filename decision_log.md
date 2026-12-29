@@ -121,3 +121,7 @@ Use free Google Colab for the entire runtime. Use GitHub for reviewed code and L
 ## Recording future changes
 
 Keep prior decisions visible. Record the date, decision ID, accepted alternative, reason, affected requirements and any superseded version. Synchronize the PRD, handoff and status when a decision changes. Once approved, the V1 implementation plan will govern implementation.
+
+## Colab storage
+
+Use **My Drive/adap rerank** for all project notebooks, source archives and check results. Mount the account containing the existing folder. The notebook preserves edited copies and saves new GitHub versions under notebooks/revisions. Open the saved Drive copy for interactive edits. Private inputs, checkpoints and model files live under private/inputs, private/runs and private/sources.
