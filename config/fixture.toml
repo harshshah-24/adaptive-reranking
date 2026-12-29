@@ -1,0 +1,11 @@
+profile = "fixture"
+seed = 42
+depths = [0,3,5,10,15,20,40]
+query_tokens = 64
+product_tokens = 192
+pair_tokens = 256
+gpu_limit = 0.85
+ram_limit = 0.80
+shard_size = 4
+query_block = 2
+precision_tolerance = 0.001

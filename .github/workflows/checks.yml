@@ -19,11 +19,15 @@ jobs:
           assert sum(int(n) * count for n, count in counts.items()) == audit["pairs"]
           assert sum(count for n, count in counts.items() if int(n) > 40) == audit["over_cap"]
           PY
-      - name: Run implementation tests when available
-        if: hashFiles('uv.lock') != '' && hashFiles('tests/test_*.py') != ''
-        uses: astral-sh/setup-uv@v6
-      - if: hashFiles('uv.lock') != '' && hashFiles('tests/test_*.py') != ''
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.8.22"
+      - name: Validate Linux CPU environment and fixture recovery
         run: |
-          uv sync --frozen --extra cpu
-          uv run --no-sync pytest -q
-          uv run --no-sync ruff check src tests
+          uv sync --locked --extra cpu
+          .venv/bin/python -m rerank.checks
+      - uses: actions/upload-artifact@v4
+        with:
+          name: phase-zero-evidence
+          path: checks/P0.json
+          if-no-files-found: error

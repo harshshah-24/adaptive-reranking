@@ -1,13 +1,13 @@
 # Adaptive reranking for product search
 
-**Product requirements document · v1.17 · 29 December 2026 · Six product decisions confirmed**
+**Product requirements document · v1.18 · 29 December 2026 · Six product decisions confirmed**
 
 | Item | Definition |
 |---|---|
 | Product | An English product search website, a search API, a trained routing model and a reproducible comparison of ranking policies |
 | Core question | Can we preserve the quality of reranking all available candidates (up to 40) while evaluating fewer pairs and returning results sooner? |
 | Intended builder | One ML engineer working part time |
-| Authorized scope | Requirements, implementation planning and supporting project records. Public GitHub source and project records are authorized. Execution, spending and demo hosting require separate approval. |
+| Authorized scope | Requirements, implementation planning and supporting project records. Public GitHub source and project records are authorized. Phase 0 is authorized. Spending and demo hosting require separate approval. |
 | Related records | [V1 implementation plan](implementation_plan_v1.md) · [Decision log](decision_log.md) · [Context handoff](context_handoff.md) · [Status](status_update.md) |
 
 A shopper searches for **“round oak dining table for four”**. The engine finds up to 40 products using vector similarity. Before evaluating any product with the more expensive model, it estimates how much each reranking depth might improve the first ten results. It picks one depth, reorders just that prefix and returns the first ten products. A visitor can inspect the decision and compare the results against both fixed baselines.
@@ -504,7 +504,7 @@ Published reports are immutable. Mark a superseded report with the release it me
 
 **Capacity estimate.** For the pilot catalog of 1,215,854 US products, the raw 768-dimensional float32 matrix alone is about 3.48 GiB. Allow additional space for FAISS, weights, transient copies and batches. The earlier partial E5-small index cannot be reused. Rebuild with the approved encoder. Supplied-list quality work can proceed without a full live index.
 
-**D5 · Free first.** Use free Google Colab capacity by default. Target a T4-class GPU when available. Log actual hardware, runtime RAM, software, batch size and peak memory. Use Colab CPU for preprocessing and LightGBM, GPU for encoding, scoring and neural training, and Colab for indexing, tuning and benchmarks. Develop the frontend and backend on the Mac. Use loopback to verify D6 privately. Public serving remains deferred.
+**D5 · Free first.** Use free Google Colab capacity by default. Target a T4-class GPU when available. Log actual hardware, runtime RAM, software, batch size and peak memory. Use Colab CPU for preprocessing and LightGBM, GPU for encoding, scoring and neural training, and Colab for indexing, tuning and benchmarks. Use Colab for the entire runtime, including later private API and interface verification on loopback. Use loopback to verify D6 privately. Public serving remains deferred.
 
 - T12 · Option C confirmed. Automatically calibrate batch sizes separately for E5 embedding, offline scoring, live reranking, MLP training and attention training. Save the chosen settings and freeze them for comparable runs.
 - Detect available host and GPU memory. Test candidate sizes on representative development samples, including long inputs. Log throughput, latency and peak memory for each size. Favor throughput for offline inference and low P95 latency for live reranking within a single request. For training, check validation behavior and keep the effective training batch consistent when resuming.
@@ -519,7 +519,7 @@ Published reports are immutable. Mark a superseded report with the release it me
 | Pair batch size and concurrency | T12 calibrated pair count, one active inference request | Score only the requested prefix, including a smaller final batch when needed. Record any change as a new performance profile. |
 | Queue and deadlines | 4 waiting jobs, 12 s soft rerank cutoff and 15 s total request deadline | Include time spent waiting. Enforce the total deadline independently of batch completion. Recalibrate before freezing the workload. |
 | Comparison | One active comparison, 30 s total deadline | A separate user action with a bounded queue and no automatic retry. |
-| Memory budget (T13 confirmed) | 85% GPU memory and 80% system RAM | Measure peak host RAM and accelerator allocations separately. Do not assume the full bundle fits the local Mac. |
+| Memory budget (T13 confirmed) | 85% GPU memory and 80% system RAM | Measure peak host RAM and accelerator allocations separately. Confirm capacity in each Colab runtime. |
 | Artifact location and device | Google Drive checkpoints and runtime-local working copies | Verify hashes after transfer. The serving bundle is read-only. |
 
 Record limits in the manifest. Reject any user-controlled override. The reference deployment scales by batching within a request. Additional replicas require separate memory and concurrency benchmarks. A future approximate index must be evaluated against exact retrieval for missed candidates before replacing the reference.
@@ -624,7 +624,7 @@ Each test requires a saved result and fixture or run identifier during implement
 
 ### 15.1 Recommended order and exit criteria
 
-These stages describe dependencies and product milestones. See the [V1 implementation plan](implementation_plan_v1.md) for file-level work, commands, interfaces and acceptance evidence. Execution awaits plan approval.
+These stages describe dependencies and product milestones. See the [V1 implementation plan](implementation_plan_v1.md) for file-level work, commands, interfaces and acceptance evidence. The user approved the plan and authorized P0.
 
 | Stage | Depends on | Exit criterion |
 |---|---|---|
@@ -643,7 +643,7 @@ These stages describe dependencies and product milestones. See the [V1 implement
 | D2 · Option A confirmed | English Task 1 supplied lists for quality, all valid lengths with capped depths, full-catalog search for timing. See section 4.3 for the confirmed split and section 6.1 for confirmed coverage gates. | A second full-catalog quality check needs sufficient human grades for every displayed item. Keep the two reports separate. |
 | D3 · Confirmed 29 Dec 2026 | Colab, E5-base-v2, FAISS, BGE-reranker-base and MiniLM-L6, LightGBM, custom MLP and custom attention. | Train all three routers. Select one scorer and one router on validation evidence. |
 | D4 · Confirmed 29 Dec 2026 | Quality, Balanced (default) and Performance. Average NDCG loss targets 0.005, 0.010 and 0.030. Balanced targets 25% fewer pairs and 20% lower P95. | A latency-priced objective needs measured hardware-specific cost estimates. Changing thresholds changes what counts as success. |
-| D5 · Confirmed 29 Dec 2026 | Option B. Free Colab first with resumable Drive checkpoints and local app development. | Paid compute requires separate explicit approval. D6 specifies hybrid delivery. |
+| D5 · Confirmed 29 Dec 2026 | Option B. Free Colab first with resumable Drive checkpoints and Colab app checks. | Paid compute requires separate explicit approval. D6 specifies hybrid delivery. |
 | D6 · Confirmed 29 Dec 2026 | Option C. Independently available recorded demo, benchmarks and three-router comparison, plus live arbitrary search when inference is available. | Prioritize free hosting. Preserve a locally runnable, deployable pipeline and GitHub source. Publish only after review and authorization. |
 
 **Approved stack.** Google Colab, PyTorch, Transformers, FAISS, LightGBM, Optuna, MLflow, Polars, Parquet, Google Drive, FastAPI and React with TypeScript. Use read-only SQLite for local catalog lookup. Verify the plan’s dependency pins in the initial environment check.

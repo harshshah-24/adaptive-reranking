@@ -1,12 +1,12 @@
 # V1 implementation plan · Adaptive reranking for product search
 
-**Revision 1.1 · 29 December 2026 · Awaiting plan approval**
+**Revision 1.2 · Approved for P0 · Colab runtime**
 
-[PRD v1.17](PRD.md) · [Decisions](decision_log.md) · [Handoff](context_handoff.md) · [Status](status_update.md)
+[PRD v1.18](PRD.md) · [Decisions](decision_log.md) · [Handoff](context_handoff.md) · [Status](status_update.md)
 
 **First deliverable to inspect.** A table for a real, human-judged US shopping query showing the original ranking, which products each depth can move, and how NDCG@10 changed. Include a case where reranking hurt if one exists. Build this before indexing the entire catalog or tuning routers. A working cross-encoder and an effective adaptive policy are two separate findings.
 
-**Authority.** This file defines the work to execute once approved. It contains no implementation. The PRD defines product behavior. Follow the latest approved plan, keep work inside `adaptive-reranking/`, and stop for user direction on conflicts, deviations or new decisions. Update this file and the three project records after any approved change. All future files below are relative to that directory. Do not change parent records, initialize another repository, publish private artifacts, expose an endpoint outside loopback, or use paid resources.
+**Authority.** The user approved this plan and authorized P0. The PRD defines product behavior. Follow the latest approved plan, keep work inside `adaptive-reranking/`, and stop for user direction on conflicts, deviations or new decisions. Update this file and the three project records after any approved change. All future files below are relative to that directory. Do not change parent records, initialize another repository, publish private artifacts, expose an endpoint outside loopback, or use paid resources.
 
 **Finish line.** Reproducible offline study, a single-client local API, a private static demo that works with the API off, and an honest comparison of retrieval, full and adaptive reranking. A negative research result is acceptable. Report software correctness, evidence sufficiency and performance separately. No traffic simulation or multi-user testing. Hosting, public index size, distribution rights, quotas and recovery ownership remain deferred. V2 options for generated judgments and routing between scorers are excluded.
 
@@ -37,6 +37,10 @@ The user approved data and model choices D1–D6, T1–T14, the PRD defaults and
 - **Final quality** uses the official US Task 1 held-out lists. Rank candidates with grades hidden. Measure relevance only after ordering. These lists do not measure end-to-end retrieval quality.
 - **Final timing** uses the same held-out query population before quality exclusions, independently retrieving from the entire valid US catalog, including unjudged items. No grade lookup during service. A reduced fixture index is for integration checks only.
 - **Recorded display** can share scores offline. **Live adaptive search** must commit to its depth before scoring. **Live comparison** deliberately shares work and never supplies independent latency evidence.
+
+## Phase 0 runtime revision
+
+Use free Google Colab for the entire runtime. Use GitHub for reviewed code and Linux CPU checks. Open the [Colab notebook](notebooks/v1_colab.ipynb) for an isolated Python 3.12.10 environment. Verify future FastAPI and browser paths inside the runtime over loopback. Keep external hosting deferred. The original SciPy 1.15.3 pin stays frozen. Native macOS is blocked by a PROPACK import error and PyTorch/FAISS OpenMP conflicts. The browser lock is deferred for user review following a critical Vite 7.1.3 and high Playwright 1.55.0 audit finding. Keep the approved pins recorded and exclude browser installation until review.
 
 ## P0. Environment and contracts
 
@@ -69,7 +73,7 @@ These are plan pins. Validate resolution and imports during P0 before downloadin
 | API and tests | fastapi 0.116.1, uvicorn 0.35.0, pydantic 2.11.7, httpx 0.28.1, pytest 8.4.1, ruff 0.12.9 |
 | Browser | Node 22.18.0, npm 10.9.3, react and react-dom 19.1.1, @types/react 19.1.10, @types/react-dom 19.1.9, typescript 5.9.2, vite 7.1.3, @vitejs/plugin-react 5.0.2, @playwright/test 1.55.0, openapi-typescript 7.9.1 |
 
-Generate `web/package-lock.json` with exact versions. Review security and compatibility results at lock time. Smoke-import native libraries together on each reference machine. Stop on unresolvable pins, incompatible CUDA driver or a blocking dependency finding. Report the failing pin and proposed revision before changing it. No upgrades inside a run.
+Defer web/package-lock.json under the Phase 0 runtime revision. After review, use exact versions. Review security and compatibility results at lock time. Smoke-import native libraries together on each reference machine. Stop on unresolvable pins, incompatible CUDA driver or a blocking dependency finding. Report the failing pin and proposed revision before changing it. No upgrades inside a run.
 
 Use only the following frozen snapshots. Pin tokenizer and config to the same revision, select `model.safetensors`, disable remote code, fetch once with an allowlist of config, weights, tokenizer files and licenses, then verify SHA-256 and use local-only loading. Keep the resolved file digests in `sources.lock.json` and verify on every restore. A missing or mismatched input stops the dependent stage. Verify required files against their pinned repository revision and upstream content digests, retaining the initial lock in the trusted private checkpoint root.
 
@@ -418,5 +422,5 @@ Additional tests in `test_precision.py` cover 0.001 exactly, 0.0011 loss, improv
 
 Package `README.md` with exact environment, input preparation, training, local serve, verification, report reproduction, limitations and recovery instructions. Add `docs/{data_card,model_card,runbook}.md`, `contracts/` and a sanitized example manifest containing no unapproved product data. Leave private run files, locks containing local credentials, model weights, generated sites and raw logs outside shared source. Keep ordinary dependency lockfiles in source. Tag no public release and create no remote repository.
 
-The handoff must state separately which code paths pass, whether the experiment supports the learned policy, whether full evidence exists, and what is still deferred. Require every G evidence link, all 31 acceptance results, six recorded gate outcomes, all three strategies and presets, and both private delivery paths. The first implementation step after explicit approval is P0. This plan does not approve execution.
+The handoff must state separately which code paths pass, whether the experiment supports the learned policy, whether full evidence exists, and what is still deferred. Require every G evidence link, all 31 acceptance results, six recorded gate outcomes, all three strategies and presets, and both private delivery paths. P0 is in progress. This plan does not approve execution.
 

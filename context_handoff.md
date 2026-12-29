@@ -1,10 +1,10 @@
 # Context handoff
 
-**29 December 2026 · PRD v1.17 · Six decisions confirmed** · [V1 implementation plan](implementation_plan_v1.md) · [Requirements](PRD.md) · [Decisions](decision_log.md) · [Status](status_update.md)
+**29 December 2026 · PRD v1.18 · Six decisions confirmed** · [V1 implementation plan](implementation_plan_v1.md) · [Requirements](PRD.md) · [Decisions](decision_log.md) · [Status](status_update.md)
 
 ## Purpose and scope
 
-This independent engineering project will test whether a learned router can preserve search relevance while reducing cross-encoder work and response time. Work in this directory only. Parent workspace records describe other projects. The PRD, pilot and draft V1 plan are available. No implementation, experiment beyond the prior pilot, paid compute or publication is authorized by the plan request.
+This independent engineering project will test whether a learned router can preserve search relevance while reducing cross-encoder work and response time. Work in this directory only. Parent workspace records describe other projects. The user approved the V1 plan and requested Phase 0 in Colab. Use the Phase 0 notebook and keep inputs private.
 
 ## Confirmed direction
 
@@ -12,7 +12,7 @@ This independent engineering project will test whether a learned router can pres
 2. **Evaluation.** Measure NDCG@10 on supplied human-rated lists with grades hidden during ranking. Measure live retrieval costs separately. Never infer full-catalog quality from supplied lists.
 3. **Models.** Rebuild vectors with frozen E5-base-v2 and FAISS. Compare frozen BGE-reranker-base and MiniLM-L6. Freeze the chosen scorer before training LightGBM, custom MLP and custom attention routers. Select one live router using validation. See [section 7](PRD.md#7-routing-policy).
 4. **Presets.** Quality, Balanced (default) and Performance target mean losses of at most 0.005, 0.010 and 0.030. Balanced targets at least 25% fewer pairs and 20% lower P95. These are goals. No performance outcome has been measured.
-5. **Resources.** Use free Colab first, validated Drive checkpoints and local app development. No paid compute without explicit approval.
+5. **Resources.** Use free Colab first, validated Drive checkpoints and Colab app checks. No paid compute without explicit approval.
 6. **Delivery.** The recorded website supports three routers × three presets and benchmark reports without the live service. Arbitrary queries use live inference when available. Keep labels explicit, preserve input on failure and offer a manual switch. Retain a runnable pipeline and GitHub source. Prioritize free hosting. No publication yet.
 
 ## Evidence and next steps
@@ -39,8 +39,12 @@ T14 · V1 focuses on reranking. Compare retrieval alone, adaptive reranking and 
 
 The user approved [harshshah-24/adaptive-reranking](https://github.com/harshshah-24/adaptive-reranking) for public source, documentation and reviewed aggregate pilot results. This supersedes the earlier GitHub publication restriction for these files. Use the dedicated project repository. Review staged files and run applicable checks before committing and pushing each completed change. Tag verified phases P0–P9 at completion. Check GitHub Actions after each push and review Dependabot updates weekly during development. Keep raw data, weights, credentials, checkpoints, individual examples and unreviewed exports private. The five hosting and asset decisions stay deferred.
 
+## Phase 0 runtime revision
+
+Use free Google Colab for the entire runtime. Use GitHub for reviewed code and Linux CPU checks. Open the [Colab notebook](notebooks/v1_colab.ipynb) for an isolated Python 3.12.10 environment. Verify future FastAPI and browser paths inside the runtime over loopback. Keep external hosting deferred. The original SciPy 1.15.3 pin stays frozen. Native macOS is blocked by a PROPACK import error and PyTorch/FAISS OpenMP conflicts. The browser lock is deferred for user review following a critical Vite 7.1.3 and high Playwright 1.55.0 audit finding. Keep the approved pins recorded and exclude browser installation until review.
+
 ## Current handoff
 
 The user approved the planning defaults of seed 42, read-only SQLite, the 16 feature inputs and preset tuning grid. On matched development queries allow at most 0.001 mean NDCG@10 loss relative to FP32. If mixed precision exceeds this limit, fall back to FP32 for the affected path and repeat the comparison.
 
-Read the [V1 implementation plan](implementation_plan_v1.md) before any implementation. It is a review draft. Wait for explicit approval before P0 and stop for any new decision or deviation. Follow the approved plan in order. Use only the verified Parquet inputs from the private pilot folder. Start with the small judged study before any full-catalog job. Do not reuse pilot vectors, expose the test grades in development, or conflate supplied-list relevance with full-catalog speed. Do not change files outside this project.
+Read the [V1 implementation plan](implementation_plan_v1.md) before any implementation. P0 is authorized. Stop on new decisions and deviations. Follow the approved plan in order. Use only the verified Parquet inputs from the private pilot folder. Start with the small judged study before any full-catalog job. Do not reuse pilot vectors, expose the test grades in development, or conflate supplied-list relevance with full-catalog speed. Do not change files outside this project.

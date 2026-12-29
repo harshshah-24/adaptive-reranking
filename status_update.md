@@ -1,6 +1,6 @@
 # Project status
 
-**29 December 2026 · PRD v1.17 · 6/6 product decisions confirmed** · [V1 implementation plan](implementation_plan_v1.md) · [PRD](PRD.md) · [Decision log](decision_log.md) · [Handoff](context_handoff.md)
+**29 December 2026 · PRD v1.18 · 6/6 product decisions confirmed** · [V1 implementation plan](implementation_plan_v1.md) · [PRD](PRD.md) · [Decision log](decision_log.md) · [Handoff](context_handoff.md)
 
 ## Completed
 
@@ -30,10 +30,14 @@
 
 The user approved [harshshah-24/adaptive-reranking](https://github.com/harshshah-24/adaptive-reranking) for public source, documentation and reviewed aggregate pilot results. This supersedes the earlier GitHub publication restriction for these files. Use the dedicated project repository. Review staged files and run applicable checks before committing and pushing each completed change. Tag verified phases P0–P9 at completion. Check GitHub Actions after each push and review Dependabot updates weekly during development. Keep raw data, weights, credentials, checkpoints, individual examples and unreviewed exports private. The five hosting and asset decisions stay deferred.
 
+## Phase 0 runtime revision
+
+Use free Google Colab for the entire runtime. Use GitHub for reviewed code and Linux CPU checks. Open the [Colab notebook](notebooks/v1_colab.ipynb) for an isolated Python 3.12.10 environment. Verify future FastAPI and browser paths inside the runtime over loopback. Keep external hosting deferred. The original SciPy 1.15.3 pin stays frozen. Native macOS is blocked by a PROPACK import error and PyTorch/FAISS OpenMP conflicts. The browser lock is deferred for user review following a critical Vite 7.1.3 and high Playwright 1.55.0 audit finding. Keep the approved pins recorded and exclude browser installation until review.
+
 ## Current state
 
-The [V1 implementation plan](implementation_plan_v1.md) is ready for review. The user authorized planning only. The local Parquet hashes, schemas and aggregate source counts were checked. The existing pilot is the only experiment. No V1 code, dependency installation, training, index build, benchmark or deployment was performed.
+P0 is in progress. See [fixture evidence](checks/P0.json). Verified local input hashes and pinned model metadata. Simulated storage recovery and GPU loss are recorded separately from hardware checks.
 
 ## Remaining work
 
-Await plan approval before P0. Validate package locks and hardware at implementation time. The first research checkpoint is the P2 judged reranking report, before full indexing or router training. Verify T4 on all splits before making claims. Leave the five publication decisions deferred. No spending or publication is authorized.
+Run the notebook in an authenticated Colab session and check runtime evidence. Review deferred browser dependencies before installing them. P1 data audit follows P0 approval. Retain the five deferred hosting decisions.

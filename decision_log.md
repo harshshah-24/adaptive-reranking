@@ -1,6 +1,6 @@
 # Decision log
 
-**29 December 2026 · PRD v1.17** · [V1 implementation plan](implementation_plan_v1.md) · [Requirements](PRD.md) · [Handoff](context_handoff.md) · [Status](status_update.md)
+**29 December 2026 · PRD v1.18** · [V1 implementation plan](implementation_plan_v1.md) · [Requirements](PRD.md) · [Handoff](context_handoff.md) · [Status](status_update.md)
 
 ## Confirmed direction
 
@@ -32,7 +32,7 @@ Offer Quality, Balanced (default) and Performance for the adaptive strategy. Tar
 
 ## D5 · 29 December 2026 · Option B approved
 
-Use free Colab first, with bounded batches, Drive checkpoints and resumable jobs. Develop the UI and API on the Mac. Paid capacity requires a separate decision with an estimate and explicit approval. This keeps costs under user control while allowing a future upgrade if the workload requires one. D6 records the hosting decision.
+Use free Colab first, with bounded batches, Drive checkpoints and resumable jobs. The later Colab decision supersedes the Mac runtime. Paid capacity requires a separate decision with an estimate and explicit approval. This keeps costs under user control while allowing a future upgrade if the workload requires one. D6 records the hosting decision.
 
 ## D6 · 29 December 2026 · Option C approved
 
@@ -113,6 +113,10 @@ The [V1 implementation plan](implementation_plan_v1.md) specifies remaining engi
 ## Public GitHub workflow
 
 The user approved [harshshah-24/adaptive-reranking](https://github.com/harshshah-24/adaptive-reranking) for public source, documentation and reviewed aggregate pilot results. This supersedes the earlier GitHub publication restriction for these files. Use the dedicated project repository. Review staged files and run applicable checks before committing and pushing each completed change. Tag verified phases P0–P9 at completion. Check GitHub Actions after each push and review Dependabot updates weekly during development. Keep raw data, weights, credentials, checkpoints, individual examples and unreviewed exports private. The five hosting and asset decisions stay deferred.
+
+## Phase 0 runtime revision
+
+Use free Google Colab for the entire runtime. Use GitHub for reviewed code and Linux CPU checks. Open the [Colab notebook](notebooks/v1_colab.ipynb) for an isolated Python 3.12.10 environment. Verify future FastAPI and browser paths inside the runtime over loopback. Keep external hosting deferred. The original SciPy 1.15.3 pin stays frozen. Native macOS is blocked by a PROPACK import error and PyTorch/FAISS OpenMP conflicts. The browser lock is deferred for user review following a critical Vite 7.1.3 and high Playwright 1.55.0 audit finding. Keep the approved pins recorded and exclude browser installation until review.
 
 ## Recording future changes
 
