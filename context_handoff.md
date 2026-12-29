@@ -47,7 +47,7 @@ Use free Google Colab for the entire runtime. Use GitHub for reviewed code and L
 
 The user approved the planning defaults of seed 42, read-only SQLite, the 16 feature inputs and preset tuning grid. On matched development queries allow at most 0.001 mean NDCG@10 loss relative to FP32. If mixed precision exceeds this limit, fall back to FP32 for the affected path and repeat the comparison.
 
-Read the [V1 implementation plan](implementation_plan_v1.md) before any implementation. P0 is authorized. Stop on new decisions and deviations. Follow the approved plan in order. Use only the verified Parquet inputs from the private pilot folder. Start with the small judged study before any full-catalog job. Do not reuse pilot vectors, expose the test grades in development, or conflate supplied-list relevance with full-catalog speed. Do not change files outside this project.
+Read the [V1 implementation plan](implementation_plan_v1.md) before any implementation. P0 closed on 29 December 2026 after both Colab profiles passed 15/15 fixture tests. See the [verification summary](status_update.md#current-state). P1 is under discussion only. Wait for implementation approval before staging private inputs or starting the audit. Stop on new decisions and deviations. Follow the approved plan in order. Use only the verified Parquet inputs from the private pilot folder. Start with the small judged study before any full-catalog job. Do not reuse pilot vectors, expose the test grades in development, or conflate supplied-list relevance with full-catalog speed. Do not change files outside this project.
 
 ## Colab storage
 

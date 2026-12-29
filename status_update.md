@@ -36,11 +36,18 @@ Use free Google Colab for the entire runtime. Use GitHub for reviewed code and L
 
 ## Current state
 
-P0 is in progress. See [fixture evidence](checks/P0.json). Verified local input hashes and pinned model metadata. Simulated storage recovery and GPU loss are recorded separately from hardware checks.
+**Phase 0 closed on 29 December 2026 with user approval.** Both private Colab reports used Linux, Python 3.12.10 and the same SHA-256 digest as the committed uv.lock. Each verified 11 fixture IDs.
+
+| UTC run | Runtime | Passed |
+|---|---|---|
+| 2026-12-29 07:37:42 | CPU | 15/15 |
+| 2026-12-29 07:44:50 | CUDA required | 15/15 |
+
+The CUDA run verified a tensor operation on the GPU. Recovery and hash checks used fixtures. GPU loss was simulated and restore used temporary folders. Drive persisted both reports. The [local fixture](checks/P0.json) is separate. No model quality, throughput or full dataset coverage was measured.
 
 ## Remaining work
 
-Run the notebook in an authenticated Colab session and check runtime evidence. Review deferred browser dependencies before installing them. P1 data audit follows P0 approval. Retain the five deferred hosting decisions.
+P1 awaits explicit implementation approval. Stage the two verified private Parquet inputs in Drive, verify their digests in Colab, then audit and freeze the splits. Browser installation remains deferred pending dependency review. The five hosting decisions remain deferred.
 
 ## Colab storage
 

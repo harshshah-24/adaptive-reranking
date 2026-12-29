@@ -125,3 +125,7 @@ Keep prior decisions visible. Record the date, decision ID, accepted alternative
 ## Colab storage
 
 Use **My Drive/adap rerank** for all project notebooks, source archives and check results. Mount the account containing the existing folder. The notebook preserves edited copies and saves new GitHub versions under notebooks/revisions. Open the saved Drive copy for interactive edits. Private inputs, checkpoints and model files live under private/inputs, private/runs and private/sources.
+
+## 29 December 2026 — Phase 0 accepted
+
+The user approved closure after the [CPU and CUDA checks](status_update.md#current-state) passed with the pinned environment. Retain Colab as the runtime and keep the raw reports private. The fixture checks cover environment setup and recovery. Real data eligibility, model performance and browser installation remain separate work. Review P1 with the user before implementation.

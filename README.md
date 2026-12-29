@@ -6,6 +6,8 @@ For each query, the planned router chooses a depth of 0, 3, 5, 10, 15, 20 or 40.
 
 ## Evidence so far
 
+Phase 0 closed on 29 December 2026. Both Colab runs passed all 15 fixture tests, including a CUDA computation on the GPU run. See the [verification summary](status_update.md#current-state). The next step is the full data audit.
+
 The [pilot](pilot/supplied_summary.json) checked 1,000 Amazon ESCI training lists. All had complete human judgments and 743 contained exactly 16 products. The next experiment will measure how often reranking improves or hurts the top ten. Training and latency measurements are pending.
 
 ## How to follow the project
@@ -26,7 +28,7 @@ The pilot scripts expect private local inputs. Source data is available from [Am
 3. For private verification, place the original US ESCI source files named `examples.parquet` and `products.parquet` under `MyDrive/adap rerank/private/inputs/`. Enable run_private and run the private preflight cell. The full model cache cell is optional for synthetic testing. Keep Drive private.
 4. To recover after disconnection, use a clean checkout of the same revision and matching runtime. Run the same cells with the same ID. The preflight checks artifact digests before restoring verified units. Use a new ID if inputs change.
 
-Run evidence lives in `checks/P0.json`. The checked-in copy identifies its platform. The GPU-loss test uses simulated pressure and the storage test uses temporary folders. The notebook produces a new record for its own runtime. Never commit private manifests or notebook outputs.
+Each run writes `checks/P0.json`. The checked-in copy is an earlier local fixture. Colab saves separate reports privately in Drive. The GPU-loss test uses simulated pressure and the storage test uses temporary folders. The notebook produces a new record for its own runtime. Never commit private manifests or notebook outputs.
 
 ### Linux CPU verification
 
