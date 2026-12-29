@@ -1,0 +1,29 @@
+name: Project checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check pilot syntax and summary counts
+        run: |
+          python3 -m py_compile pilot/*.py
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          audit = json.loads(Path("pilot/supplied_summary.json").read_text())
+          counts = audit["lengths"]
+          assert sum(counts.values()) == audit["queries"]
+          assert sum(int(n) * count for n, count in counts.items()) == audit["pairs"]
+          assert sum(count for n, count in counts.items() if int(n) > 40) == audit["over_cap"]
+          PY
+      - name: Run implementation tests when available
+        if: hashFiles('uv.lock') != '' && hashFiles('tests/test_*.py') != ''
+        uses: astral-sh/setup-uv@v6
+      - if: hashFiles('uv.lock') != '' && hashFiles('tests/test_*.py') != ''
+        run: |
+          uv sync --frozen --extra cpu
+          uv run --no-sync pytest -q
+          uv run --no-sync ruff check src tests
