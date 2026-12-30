@@ -19,7 +19,7 @@ jobs:
           assert sum(int(n) * count for n, count in counts.items()) == audit["pairs"]
           assert sum(count for n, count in counts.items() if int(n) > 40) == audit["over_cap"]
           PY
-      - uses: astral-sh/setup-uv@v6
+      - uses: astral-sh/setup-uv@v7
         with:
           version: "0.8.22"
       - name: Validate Linux CPU environment and fixture recovery
